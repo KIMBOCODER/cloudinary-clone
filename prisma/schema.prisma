@@ -1,0 +1,23 @@
+// prisma/schema.prisma
+
+// Generator: tells Prisma to create the client in node_modules/@prisma/client
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Datasource: configure your database connection
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL") // put your connection string in .env
+}
+
+// Example model: Media
+model Media {
+  id        String   @id @default(cuid())
+  title     String?
+  type      String   // "image" | "video"
+  url       String
+  publicId  String?
+  thumbnail String?
+  createdAt DateTime @default(now())
+}
